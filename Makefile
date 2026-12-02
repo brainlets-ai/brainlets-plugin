@@ -1,7 +1,7 @@
-# The plugin for OpenAI's apps directory, which takes an upload: a zip of
-# the committed plugin (everything git tracks, at the zip's root). OpenAI
-# reads .codex-plugin/ and what it points at; Anthropic's directory reads
-# this repo's main branch directly, so it needs no zip.
+# The plugin for OpenAI's apps directory, which takes an upload. The zip
+# has only OpenAI's files (scripts/openai_zip.py): .codex-plugin/, its
+# .mcp.json (codex.mcp.json here), assets/ and skills/. Anthropic's
+# directory reads this repo's main branch directly, so it needs no zip.
 
 ZIP := dist/brainlets-plugin.zip
 
@@ -12,8 +12,7 @@ ZIP := dist/brainlets-plugin.zip
 zip: check
 	@mkdir -p dist
 	@git diff --quiet HEAD -- || echo "warning: uncommitted changes aren't in the zip"
-	git archive --format=zip -o $(ZIP) HEAD
-	@echo "$(ZIP): version $$(python3 -c "import json; print(json.load(open('.codex-plugin/plugin.json'))['version'])")"
+	@python3 scripts/openai_zip.py $(ZIP)
 
 # The manifests and MCP configs are valid JSON, both manifests carry the
 # same version, and the files OpenAI's manifest names exist.
