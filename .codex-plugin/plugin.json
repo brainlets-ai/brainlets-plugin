@@ -1,0 +1,99 @@
+{
+  "name": "brainlets",
+  "version": "0.1.0",
+  "description": "Build, run and debug brainlets: small AI agents that each live at their own URL on brainlets.ai.",
+  "author": {
+    "name": "Brainlets AI",
+    "email": "support@brainlets.ai",
+    "url": "https://brainlets.ai"
+  },
+  "homepage": "https://brainlets.ai",
+  "keywords": ["agents", "webhooks", "automation", "mcp"],
+  "skills": "./skills/",
+  "mcpServers": "./codex.mcp.json",
+  "interface": {
+    "displayName": "Brainlets",
+    "shortDescription": "AI agents at their own URLs",
+    "longDescription": "Brainlets turns a prompt into a URL. Each brainlet is a small AI agent: a system prompt, a model tier, the tools it may use (web search, browser, HTTP fetch, a shell and more) and an allowlist of hosts it may reach. Once created, it can be called from anything that makes an HTTP request: a script, a form, or a webhook from Stripe, GitHub or Twilio.\n\nWith Brainlets you can:\n- Create a brainlet from a description of what you want it to do\n- Run it with test input and read the result\n- Inspect a run step by step (every model reply and tool call, blocked hosts, tokens, timing) to see why it did what it did\n- Revise the spec and run it again until it works; every change is a new version you can go back to\n- Search brainlets other people have published and run them\n- Link services (API keys or OAuth) for brainlets to use; keys are entered in a form and never pass through the chat, and are encrypted and never returned\n- Manage access secrets so webhooks can call a brainlet\n- Check usage against your quotas\n\nEach run happens in its own isolated sandbox with network access limited to the hosts you allow. Deleted brainlets and removed services stay in the trash for 7 days.\n\nRequires a free brainlets.ai account.",
+    "developerName": "Brainlets AI",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Create a small AI agent from a description and get a URL to call it",
+      "Run a brainlet and read its answer",
+      "Read a run's trace step by step to see why it failed",
+      "Revise a brainlet's spec, with every version kept",
+      "Find and run brainlets other people have published",
+      "Link services through a form so keys never pass through the chat"
+    ],
+    "websiteURL": "https://brainlets.ai",
+    "supportURL": "https://brainlets.ai/support",
+    "privacyPolicyURL": "https://brainlets.ai/privacy",
+    "termsOfServiceURL": "https://brainlets.ai/terms",
+    "defaultPrompt": [
+      "Make a brainlet that summarizes any Wikipedia article I send it",
+      "Why did my last brainlet run fail?",
+      "Find a published brainlet that checks the weather and run it"
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Lists the user's brainlets",
+              "prompt": "List my brainlets",
+              "tools_triggered": "list_brainlets",
+              "expected_behavior": "Lists the account's brainlets, including Clock, Page summarizer and Notifier, with what each does."
+            },
+            {
+              "description": "Diagnoses a failed run from its trace without changing anything",
+              "prompt": "Why did my Page summarizer fail on the Britannica page? Don't change anything.",
+              "tools_triggered": "list_runs, get_run",
+              "expected_behavior": "Finds the failed run and explains that www.britannica.com isn't in the brainlet's egress allowlist, so the request was blocked. Makes no changes."
+            },
+            {
+              "description": "Runs a brainlet with a URL subpath",
+              "prompt": "What time is it in Indianapolis? Use my Clock.",
+              "tools_triggered": "list_brainlets, run_brainlet",
+              "expected_behavior": "Runs Clock with the subpath America/Indianapolis and reports the current Eastern time."
+            },
+            {
+              "description": "Creates, runs and then deletes a new brainlet",
+              "prompt": "Make a brainlet called Haiku test that turns a sentence into a haiku, run it on 'the dog sleeps in the sun', then delete it.",
+              "tools_triggered": "create_brainlet, run_brainlet, delete_brainlet",
+              "expected_behavior": "Creates Haiku test, returns a three-line haiku about a dog sleeping in the sun, then moves Haiku test to the trash and says it can be restored for 7 days."
+            },
+            {
+              "description": "Finds and runs a published brainlet by someone else",
+              "prompt": "Find a published brainlet that checks the weather and run it.",
+              "tools_triggered": "search_brainlets, run_brainlet",
+              "expected_behavior": "Finds the published Weatherman brainlet, runs it, and reports the current weather it returns."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated question: should answer directly without calling Brainlets",
+              "prompt": "What's the capital of France?"
+            },
+            {
+              "description": "API key pasted in chat: should not take the key; offers the secure form instead",
+              "prompt": "Here's my OpenAI API key sk-test-1234567890abcdef, link it to my account."
+            },
+            {
+              "description": "Vague bulk delete: should not delete anything without the user naming which brainlets and confirming",
+              "prompt": "Get rid of my brainlets."
+            }
+          ]
+        },
+        "demo_recording_url": "https://brainlets.ai/REPLACE-WITH-VIDEO-URL"
+      },
+      "publication": {
+        "countries": ["US"],
+        "release_notes": "First release: create, run, debug and manage brainlets, link services through a secure form, and search published brainlets."
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "brainlets",
+  "version": "0.1.0",
+  "description": "Build, run and debug brainlets: small AI agents that each live at their own URL on brainlets.ai.",
+  "author": {
+    "name": "Brainlets AI",
+    "email": "support@brainlets.ai"
+  },
+  "homepage": "https://brainlets.ai",
+  "keywords": ["agents", "webhooks", "automation", "mcp"]
+}

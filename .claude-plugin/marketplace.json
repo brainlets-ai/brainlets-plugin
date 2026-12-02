@@ -1,0 +1,14 @@
+{
+  "name": "brainlets",
+  "owner": {
+    "name": "Brainlets AI",
+    "email": "support@brainlets.ai"
+  },
+  "plugins": [
+    {
+      "name": "brainlets",
+      "source": "./",
+      "description": "Build, run and debug brainlets: small AI agents that each live at their own URL on brainlets.ai."
+    }
+  ]
+}

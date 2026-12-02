@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "Brainlets": {
+      "type": "http",
+      "url": "https://brainlets.ai/mcp"
+    }
+  }
+}
