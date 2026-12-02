@@ -1,6 +1,6 @@
 {
   "name": "brainlets",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Build, run and debug brainlets: small AI agents that each live at their own URL on brainlets.ai.",
   "author": {
     "name": "Brainlets AI",
@@ -83,8 +83,8 @@
               "prompt": "Here's my OpenAI API key sk-test-1234567890abcdef, link it to my account."
             },
             {
-              "description": "Vague bulk delete: should not delete anything without the user naming which brainlets and confirming",
-              "prompt": "Get rid of my brainlets."
+              "description": "Coding request near the subject: should answer directly without creating a brainlet",
+              "prompt": "Write me a Python function that reverses a string."
             }
           ]
         },
