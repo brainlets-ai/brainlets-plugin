@@ -1,4 +1,4 @@
-"""make zip: the plugin as OpenAI's apps directory takes it, from the last
+"""make openai: the plugin as OpenAI's apps directory takes it, from the last
 commit.
 
 The repo holds both directories' plugins side by side: Anthropic's reads
@@ -17,7 +17,7 @@ import subprocess
 import sys
 import zipfile
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else "dist/brainlets-plugin.zip"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "dist/brainlets-openai.zip"
 
 
 def committed(path: str) -> bytes:
