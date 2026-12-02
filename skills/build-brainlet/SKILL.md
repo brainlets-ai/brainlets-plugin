@@ -58,7 +58,7 @@ call: least privilege, verified with a test run, and honest about failure.
   but the brainlet still needs a grant that reaches those hosts and the
   hosts in its allowlist. Name the service id in `services`.
 - **Keys never go through the chat.** To link or change a service, use
-  `link_service_in_browser` or `update_service_in_browser`, and let the
+  `link_service` or `update_service`, and let the
   user type the key in the form.
 
 ## Side effects
