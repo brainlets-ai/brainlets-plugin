@@ -56,7 +56,7 @@
             },
             {
               "description": "Runs a brainlet with a URL subpath",
-              "prompt": "What time is it in Indianapolis? Use my Clock.",
+              "prompt": "Run my Clock brainlet for America/Indianapolis.",
               "tools_triggered": "list_brainlets, run_brainlet",
               "expected_behavior": "Runs Clock with the subpath America/Indianapolis and reports the current Eastern time."
             },
