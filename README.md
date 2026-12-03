@@ -24,7 +24,7 @@ tools, pick a model tier, and call it from a script, a form or a webhook.
 
 ## Requirements
 
-A free brainlets.ai account. Linking third-party services is optional;
+A brainlets.ai account. Linking third-party services is optional;
 keys are entered in a form and never pass through the chat.
 
 ## Support
