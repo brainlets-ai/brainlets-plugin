@@ -1,6 +1,6 @@
 {
   "name": "brainlets",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Build, run and debug brainlets: small AI agents that each live at their own URL on brainlets.ai.",
   "author": {
     "name": "Brainlets AI",
