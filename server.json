@@ -3,7 +3,7 @@
   "name": "ai.brainlets/brainlets",
   "title": "Brainlets",
   "description": "Build, run and debug small AI agents that each live at their own URL.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://brainlets.ai",
   "icons": [
     { "src": "https://brainlets.ai/favicon.png", "mimeType": "image/png", "sizes": ["256x256"] }
