@@ -5,6 +5,9 @@
   "description": "Build, run and debug small AI agents that each live at their own URL.",
   "version": "1.0.0",
   "websiteUrl": "https://brainlets.ai",
+  "icons": [
+    { "src": "https://brainlets.ai/favicon.png", "mimeType": "image/png", "sizes": ["256x256"] }
+  ],
   "repository": { "url": "https://github.com/brainlets-ai/brainlets-plugin", "source": "github" },
   "remotes": [
     { "type": "streamable-http", "url": "https://brainlets.ai/mcp" }
