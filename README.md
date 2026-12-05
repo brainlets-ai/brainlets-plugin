@@ -1,5 +1,7 @@
 # Brainlets
 
+[![mcptry](https://mcptry.com/badge/ai.brainlets/brainlets)](https://mcptry.com/servers/ai.brainlets/brainlets)
+
 Build, run and debug brainlets: small AI agents that each live at their
 own URL on [brainlets.ai](https://brainlets.ai). Write a prompt, grant
 tools, pick a model tier, and call it from a script, a form or a webhook.
