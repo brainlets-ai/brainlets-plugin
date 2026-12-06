@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "brainlets": {
+      "url": "https://brainlets.ai/mcp",
+      "headers": { "Authorization": "Bearer ${BRAINLETS_API_KEY}" }
+    }
+  }
+}

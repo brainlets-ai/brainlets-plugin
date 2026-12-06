@@ -10,17 +10,17 @@
 # needs no build step.
 
 VERSION_FILES := .claude-plugin/plugin.json .codex-plugin/plugin.json \
-	server.json
+	.cursor-plugin/plugin.json server.json
 
 .PHONY: check openai bump keygen auth-file check-auth login validate \
 	publish
 
-# The manifests and MCP configs are valid JSON, both manifests carry the
-# same version, and the files OpenAI's manifest names exist.
+# The manifests and MCP configs are valid JSON, the plugin manifests carry the
+# same version, and the files they name exist.
 check:
 	@python3 scripts/check.py
 
-# Set the version in both plugin manifests and server.json, so the
+# Set the version in the plugin manifests and server.json, so the
 # plugin and its registry entry are released together. The registry
 # won't accept a version twice: bump before each publish.
 bump:

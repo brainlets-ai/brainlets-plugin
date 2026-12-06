@@ -64,6 +64,16 @@ Run **MCP: Add Server...**, choose HTTP and paste the URL, or add this to
 { "servers": { "brainlets": { "type": "http", "url": "https://brainlets.ai/mcp" } } }
 ```
 
+### Cursor: the plugin (server and skills)
+
+Install **Brainlets** from the Cursor Marketplace, and give it an API
+key, created under [API keys](https://brainlets.ai/dashboard/api-keys),
+as its `BRAINLETS_API_KEY` (Cursor's dashboard, Plugins → Configure).
+The plugin's manifest is `.cursor-plugin/plugin.json`: it adds the MCP
+server from `cursor.mcp.json`, which sends that key, and the two skills
+in `skills/`. Cursor can't sign in with a brainlets.ai account, so it
+always uses a key.
+
 ### Cursor and other clients (API key)
 
 ```json
@@ -87,20 +97,25 @@ you commit.
 | `.claude-plugin/plugin.json` | The Claude Code plugin's manifest | Claude Code, Anthropic's directory |
 | `.claude-plugin/marketplace.json` | Makes this repo a plugin marketplace | `/plugin marketplace add` |
 | `.mcp.json` | The plugin's MCP server | Claude Code |
-| `skills/` | The build-brainlet and debug-brainlet skills | Both plugins |
+| `skills/` | The build-brainlet and debug-brainlet skills | All three plugins |
 | `.codex-plugin/plugin.json` | The OpenAI plugin's manifest: listing, review test cases, demo video | OpenAI's apps directory |
 | `codex.mcp.json` | The OpenAI plugin's MCP server (`.mcp.json` in its zip) | OpenAI's apps directory |
-| `assets/` | The icon | OpenAI's apps directory |
+| `cursor.mcp.json` | The Cursor plugin's MCP server, with the user's API key (`${BRAINLETS_API_KEY}`) | The Cursor Marketplace |
+| `.cursor-plugin/plugin.json` | The Cursor plugin's manifest | The Cursor Marketplace |
+| `assets/` | The icon | OpenAI's apps directory, the Cursor Marketplace |
 | `server.json` | The server's entry in the official MCP Registry | `mcp-publisher` |
 | `mcp-registry-auth` | Proof that brainlets.ai publishes `ai.brainlets/*`: the public key, served at `https://brainlets.ai/.well-known/mcp-registry-auth` | The MCP Registry |
 
 ## Publishing (maintainers)
 
 - **Anthropic's directory** reads this repo's `main` branch: push.
+- **The Cursor Marketplace** reads this repo (`.cursor-plugin/`): submit
+  it once at cursor.com/marketplace/publish; after that, push.
 - **OpenAI's apps directory** takes an upload. Commit, then `make openai`
   builds `dist/brainlets-openai.zip` (`make check` runs first: valid JSON,
-  both manifests on one version, the files OpenAI's manifest names).
-  Bump `version` in both manifests for each new upload.
+  the plugin manifests on one version, the files they name).
+  `make bump VERSION=x.y.z` sets the version everywhere; bump for each
+  new upload.
 - **The official MCP Registry** (`server.json`, name `ai.brainlets/brainlets`):
   the registry checks that brainlets.ai serves `mcp-registry-auth`, then
   takes entries signed with the matching private key, `key.pem`. That key

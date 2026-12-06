@@ -1,0 +1,34 @@
+{
+  "name": "brainlets",
+  "displayName": "Brainlets",
+  "version": "0.1.3",
+  "description": "Build, run and debug small AI agents that each live at their own URL on brainlets.ai.",
+  "author": {
+    "name": "Brainlets AI",
+    "email": "support@brainlets.ai"
+  },
+  "homepage": "https://brainlets.ai",
+  "repository": "https://github.com/brainlets-ai/brainlets-plugin",
+  "license": "MIT",
+  "logo": "assets/icon.png",
+  "keywords": [
+    "agents",
+    "webhooks",
+    "automation",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./cursor.mcp.json",
+  "variables": {
+    "type": "object",
+    "properties": {
+      "BRAINLETS_API_KEY": {
+        "type": "string",
+        "description": "A brainlets.ai API key, created under API keys at https://brainlets.ai/dashboard/api-keys. It's shown once."
+      }
+    },
+    "required": [
+      "BRAINLETS_API_KEY"
+    ]
+  }
+}
