@@ -19,7 +19,8 @@ tools, pick a model tier, and call it from a script, a form or a webhook.
 ## Add the MCP server
 
 The server is `https://brainlets.ai/mcp` (streamable HTTP). Claude,
-ChatGPT and VS Code sign in with your brainlets.ai account on first use;
+ChatGPT, VS Code and Cursor sign in with your brainlets.ai account on first
+use;
 other clients send an API key, which you create under
 [API keys](https://brainlets.ai/dashboard/api-keys). Step-by-step guides
 for each client, with troubleshooting, are at
@@ -66,15 +67,12 @@ Run **MCP: Add Server...**, choose HTTP and paste the URL, or add this to
 
 ### Cursor: the plugin (server and skills)
 
-Install **Brainlets** from the Cursor Marketplace, and give it an API
-key, created under [API keys](https://brainlets.ai/dashboard/api-keys),
-as its `BRAINLETS_API_KEY` (Cursor's dashboard, Plugins → Configure).
-The plugin's manifest is `.cursor-plugin/plugin.json`: it adds the MCP
-server from `cursor.mcp.json`, which sends that key, and the two skills
-in `skills/`. Cursor can't sign in with a brainlets.ai account, so it
-always uses a key.
+Install **Brainlets** from the Cursor Marketplace. The plugin's manifest
+is `.cursor-plugin/plugin.json`: it adds the MCP server from
+`cursor.mcp.json` and the two skills in `skills/`. Cursor signs in with
+your brainlets.ai account on first use.
 
-### Cursor and other clients (API key)
+### Other clients (API key)
 
 ```json
 {
@@ -87,7 +85,7 @@ always uses a key.
 }
 ```
 
-Keep the key in your own config (`~/.cursor/mcp.json`), never in a file
+Keep the key in your own config, never in a file
 you commit.
 
 ## The files
@@ -100,7 +98,7 @@ you commit.
 | `skills/` | The build-brainlet and debug-brainlet skills | All three plugins |
 | `.codex-plugin/plugin.json` | The OpenAI plugin's manifest: listing, review test cases, demo video | OpenAI's apps directory |
 | `codex.mcp.json` | The OpenAI plugin's MCP server (`.mcp.json` in its zip) | OpenAI's apps directory |
-| `cursor.mcp.json` | The Cursor plugin's MCP server, with the user's API key (`${BRAINLETS_API_KEY}`) | The Cursor Marketplace |
+| `cursor.mcp.json` | The Cursor plugin's MCP server | The Cursor Marketplace |
 | `.cursor-plugin/plugin.json` | The Cursor plugin's manifest | The Cursor Marketplace |
 | `assets/` | The icon | OpenAI's apps directory, the Cursor Marketplace |
 | `server.json` | The server's entry in the official MCP Registry | `mcp-publisher` |

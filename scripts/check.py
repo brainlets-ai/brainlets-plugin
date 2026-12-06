@@ -29,8 +29,7 @@ named = [cursor["skills"], cursor["mcpServers"], cursor["logo"]]
 missing = [p for p in named if not os.path.exists(p)]
 if missing:
     sys.exit(f"check: Cursor's manifest names files that don't exist: {missing}")
-# Cursor has no sign-in with us: its MCP config sends the API key the user
-# gives the plugin, so every ${VAR} it uses must be a declared variable.
+# Any ${VAR} in Cursor's MCP config must be a variable its manifest declares.
 used = set(re.findall(r"\$\{(\w+)\}", open(cursor["mcpServers"]).read()))
 declared = set(cursor.get("variables", {}).get("properties", {}))
 if used - declared:

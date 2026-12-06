@@ -18,17 +18,5 @@
     "mcp"
   ],
   "skills": "./skills/",
-  "mcpServers": "./cursor.mcp.json",
-  "variables": {
-    "type": "object",
-    "properties": {
-      "BRAINLETS_API_KEY": {
-        "type": "string",
-        "description": "A brainlets.ai API key, created under API keys at https://brainlets.ai/dashboard/api-keys. It's shown once."
-      }
-    },
-    "required": [
-      "BRAINLETS_API_KEY"
-    ]
-  }
+  "mcpServers": "./cursor.mcp.json"
 }
