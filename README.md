@@ -1,6 +1,7 @@
 # Brainlets
 
 [![mcptry](https://mcptry.com/badge/ai.brainlets/brainlets)](https://mcptry.com/servers/ai.brainlets/brainlets)
+[![Brainlets MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/ai.brainlets/brainlets/badges/score.svg)](https://glama.ai/mcp/connectors/ai.brainlets/brainlets)
 
 Build, run and debug brainlets: small AI agents that each live at their
 own URL on [brainlets.ai](https://brainlets.ai). Write a prompt, grant
